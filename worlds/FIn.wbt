@@ -1,0 +1,639 @@
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/floors/protos/RectangleArena.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/appearances/protos/Parquetry.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/solids/protos/SolidBox.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/robots/kuka/youbot/protos/Youbot.proto"
+
+WorldInfo {
+  basicTimeStep 8
+  contactProperties [
+    ContactProperties {
+      material1 "ExteriorWheelMat"
+      coulombFriction [
+        0, 2, 0
+      ]
+      frictionRotation 0.785 0
+      bounce 0
+      forceDependentSlip [
+        10, 0
+      ]
+    }
+    ContactProperties {
+      material1 "InteriorWheelMat"
+      coulombFriction [
+        0, 2, 0
+      ]
+      frictionRotation -0.785 0
+      bounce 0
+      forceDependentSlip [
+        10, 0
+      ]
+    }
+  ]
+}
+Viewpoint {
+  orientation -0.21012492826466939 0.9168756013296692 -0.33939158240611284 0.7417332027872816
+  position -4.342995853068591 2.743195926290666 3.7917974195728754
+}
+TexturedBackground {
+}
+TexturedBackgroundLight {
+}
+RectangleArena {
+  name "arena"
+  floorSize 5 5
+  floorTileSize 2 2
+  floorAppearance Parquetry {
+    type "light strip"
+  }
+  wallHeight 0.3
+}
+DEF PLATFORM_AREA Group {
+  children [
+    SolidBox {
+      translation 0 0 0.06
+      name "platform"
+      size 1.8 1.8 0.12
+      appearance PBRAppearance {
+        baseColor 0.6 0.6 0.6
+        roughness 0.5
+        metalness 0
+      }
+    }
+    Solid {
+      translation 0 0 0.121
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0 0 0
+            roughness 1
+            metalness 0
+          }
+          geometry Box {
+            size 1.2 0.04 0.002
+          }
+          castShadows FALSE
+        }
+      ]
+      name "line_platform_guide"
+    }
+  ]
+}
+DEF MARKDOWN_POINTS Group {
+}
+DEF LINES_SHARED Group {
+  children [
+    SolidBox {
+      translation 0 0 0.001
+      name "line_center"
+      size 0.04 5 0.002
+      appearance PBRAppearance {
+        baseColor 0 0 0
+        roughness 1
+        metalness 0
+      }
+    }
+  ]
+}
+DEF LINES_HALF1 Group {
+  children [
+    Solid {
+      translation 1.575 0 0.001
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0 0 0
+            roughness 1
+            metalness 0
+          }
+          geometry Box {
+            size 1.35 0.04 0.002
+          }
+          castShadows FALSE
+        }
+      ]
+      name "line_robot1_to_platform"
+    }
+    Solid {
+      translation 2.23 0.81 0.001
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0 0 0
+            roughness 1
+            metalness 0
+          }
+          geometry Box {
+            size 0.04 1.62 0.002
+          }
+          castShadows FALSE
+        }
+      ]
+      name "line_lane_to_cubes"
+    }
+    Solid {
+      translation 1.875 1.6 0.001
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0 0 0
+            roughness 1
+            metalness 0
+          }
+          geometry Box {
+            size 0.75 0.04 0.002
+          }
+          castShadows FALSE
+        }
+      ]
+      name "line_cube_row"
+    }
+    Solid {
+      translation 2.23 -0.81 0.001
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0 0 0
+            roughness 1
+            metalness 0
+          }
+          geometry Box {
+            size 0.04 1.62 0.002
+          }
+          castShadows FALSE
+        }
+      ]
+      name "line_lane_to_matrix"
+    }
+    Solid {
+      translation 0.425 -1.6 0.001
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0 0 0
+            roughness 1
+            metalness 0
+          }
+          geometry Box {
+            size 3.65 0.04 0.002
+          }
+          castShadows FALSE
+        }
+      ]
+      name "line_tile_row_and_crossing"
+    }
+    Solid {
+      translation 1.2 -0.81 0.001
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0 0 0
+            roughness 1
+            metalness 0
+          }
+          geometry Box {
+            size 0.04 1.62 0.002
+          }
+          castShadows FALSE
+        }
+      ]
+      name "line_bypass_down"
+    }
+  ]
+}
+DEF LINES_HALF2 Group {
+  children [
+    Solid {
+      translation -1.15 0 0.001
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0 0 0
+            roughness 1
+            metalness 0
+          }
+          geometry Box {
+            size 0.5 0.04 0.002
+          }
+          castShadows FALSE
+        }
+      ]
+      name "line_platform_to_drop_lane"
+    }
+    Solid {
+      translation -1.4 0 0.001
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0 0 0
+            roughness 1
+            metalness 0
+          }
+          geometry Box {
+            size 0.04 4.1 0.002
+          }
+          castShadows FALSE
+        }
+      ]
+      name "line_drop_lane"
+    }
+    Solid {
+      translation -1.51 -1.8 0.001
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0 0 0
+            roughness 1
+            metalness 0
+          }
+          geometry Box {
+            size 0.2 0.04 0.002
+          }
+          castShadows FALSE
+        }
+      ]
+      name "line_stop_zone_yellow"
+    }
+    Solid {
+      translation -1.51 -0.6 0.001
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0 0 0
+            roughness 1
+            metalness 0
+          }
+          geometry Box {
+            size 0.2 0.04 0.002
+          }
+          castShadows FALSE
+        }
+      ]
+      name "line_stop_zone_red"
+    }
+    Solid {
+      translation -1.51 0.6 0.001
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0 0 0
+            roughness 1
+            metalness 0
+          }
+          geometry Box {
+            size 0.2 0.04 0.002
+          }
+          castShadows FALSE
+        }
+      ]
+      name "line_stop_zone_green"
+    }
+    Solid {
+      translation -1.51 1.8 0.001
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0 0 0
+            roughness 1
+            metalness 0
+          }
+          geometry Box {
+            size 0.2 0.04 0.002
+          }
+          castShadows FALSE
+        }
+      ]
+      name "line_stop_zone_blue"
+    }
+  ]
+}
+DEF CUBES Group {
+  children [
+    SolidBox {
+      translation 1.9 2 0
+      name "cube_pad"
+      size 0.7 0.15 0.001
+      appearance PBRAppearance {
+        baseColor 0.85 0.85 0.85
+        roughness 0.8
+        metalness 0
+      }
+    }
+    SolidBox {
+      translation 2.2 2 0.034932
+      rotation -5.395059369903462e-05 0.999999661841951 0.000820612769082711 0.0002138945675451096
+      name "cube_yellow"
+      size 0.04 0.04 0.04
+      appearance PBRAppearance {
+        baseColor 1 1 0
+        roughness 0.5
+        metalness 0
+      }
+      physics Physics {
+        mass 0.1
+        damping Damping {
+          angular 0.5
+        }
+      }
+    }
+    SolidBox {
+      translation 2 2 0.0349804
+      rotation -0.000663822907963827 -0.999792525030956 -0.020358443736502935 1.4374496114270604e-05
+      name "cube_red"
+      size 0.04 0.04 0.04
+      appearance PBRAppearance {
+        baseColor 1 0 0
+        roughness 0.5
+        metalness 0
+      }
+      physics Physics {
+        mass 0.1
+        damping Damping {
+          angular 0.5
+        }
+      }
+    }
+    SolidBox {
+      translation 1.8 2 0.0349804
+      rotation 0.00010605027176535997 -0.9999997089165845 -0.0007555925397252182 0.0001994839251343028
+      name "cube_green"
+      size 0.04 0.04 0.04
+      appearance PBRAppearance {
+        baseColor 0 1 0
+        roughness 0.5
+        metalness 0
+      }
+      physics Physics {
+        mass 0.1
+        damping Damping {
+          angular 0.5
+        }
+      }
+    }
+    SolidBox {
+      translation 1.6 2 0.0349804
+      rotation 0.2591630531025373 -0.1295815265512794 -0.9571014261211878 1.6450093342870895e-16
+      name "cube_blue"
+      size 0.04 0.04 0.04
+      appearance PBRAppearance {
+        baseColor 0 0 1
+        roughness 0.5
+        metalness 0
+      }
+      physics Physics {
+        mass 0.1
+        damping Damping {
+          angular 0.5
+        }
+      }
+    }
+  ]
+}
+DEF PLATFORM_PADS Group {
+  children [
+    SolidBox {
+      translation 0.8 0.6 0.12
+      name "handoff_pad1"
+      size 0.15 0.15 0.005
+      appearance PBRAppearance {
+        baseColor 0 0 0
+        roughness 1
+        metalness 0
+      }
+    }
+    SolidBox {
+      translation 0.8 0.2 0.12
+      name "handoff_pad2"
+      size 0.15 0.15 0.005
+      appearance PBRAppearance {
+        baseColor 0 0 0
+        roughness 1
+        metalness 0
+      }
+    }
+    SolidBox {
+      translation 0.8 -0.2 0.12
+      name "handoff_pad3"
+      size 0.15 0.15 0.005
+      appearance PBRAppearance {
+        baseColor 0 0 0
+        roughness 1
+        metalness 0
+      }
+    }
+    SolidBox {
+      translation 0.8 -0.6 0.12
+      name "handoff_pad4"
+      size 0.15 0.15 0.005
+      appearance PBRAppearance {
+        baseColor 0 0 0
+        roughness 1
+        metalness 0
+      }
+    }
+    SolidBox {
+      translation -0.8 -0.6 0.12
+      name "pickup_pad4"
+      size 0.15 0.15 0.005
+      appearance PBRAppearance {
+        baseColor 0 0 0
+        roughness 1
+        metalness 0
+      }
+    }
+    SolidBox {
+      translation -0.8 -0.2 0.12
+      name "pickup_pad3"
+      size 0.15 0.15 0.005
+      appearance PBRAppearance {
+        baseColor 0 0 0
+        roughness 1
+        metalness 0
+      }
+    }
+    SolidBox {
+      translation -0.8 0.2 0.12
+      name "pickup_pad2"
+      size 0.15 0.15 0.005
+      appearance PBRAppearance {
+        baseColor 0 0 0
+        roughness 1
+        metalness 0
+      }
+    }
+    SolidBox {
+      translation -0.8 0.6 0.12
+      name "pickup_pad1"
+      size 0.15 0.15 0.005
+      appearance PBRAppearance {
+        baseColor 0 0 0
+        roughness 1
+        metalness 0
+      }
+    }
+  ]
+}
+DEF COLOR_MATRIX Group {
+  children [
+    SolidBox {
+      translation 2.2 -2 0.0025
+      name "matrix_pick_1"
+      size 0.15 0.15 0.005
+      appearance PBRAppearance {
+        baseColor 1 1 0
+        roughness 1
+        metalness 0
+      }
+    }
+    SolidBox {
+      translation 2 -2 0.0025
+      name "matrix_pick_2"
+      size 0.15 0.15 0.005
+      appearance PBRAppearance {
+        baseColor 0 1 0
+        roughness 1
+        metalness 0
+      }
+    }
+    SolidBox {
+      translation 1.8 -2 0.0025
+      name "matrix_pick_3"
+      size 0.15 0.15 0.005
+      appearance PBRAppearance {
+        baseColor 1 0 0
+        roughness 1
+        metalness 0
+      }
+    }
+    SolidBox {
+      translation 1.6 -2 0.0025
+      name "matrix_pick_4"
+      size 0.15 0.15 0.005
+      appearance PBRAppearance {
+        baseColor 0 0 1
+        roughness 1
+        metalness 0
+      }
+    }
+    SolidBox {
+      translation 1.4 -2 0.0025
+      name "matrix_dest_1"
+      size 0.15 0.15 0.005
+      appearance PBRAppearance {
+        baseColor 0 0 1
+        roughness 1
+        metalness 0
+      }
+    }
+    SolidBox {
+      translation 1.2 -2 0.0025
+      name "matrix_dest_2"
+      size 0.15 0.15 0.005
+      appearance PBRAppearance {
+        baseColor 0 1 0
+        roughness 1
+        metalness 0
+      }
+    }
+    SolidBox {
+      translation 1 -2 0.0025
+      name "matrix_dest_3"
+      size 0.15 0.15 0.005
+      appearance PBRAppearance {
+        baseColor 1 1 0
+        roughness 1
+        metalness 0
+      }
+    }
+    SolidBox {
+      translation 0.8 -2 0.0025
+      name "matrix_dest_4"
+      size 0.15 0.15 0.005
+      appearance PBRAppearance {
+        baseColor 1 0 0
+        roughness 1
+        metalness 0
+      }
+    }
+  ]
+}
+DEF DROP_ZONES Group {
+  children [
+    SolidBox {
+      translation -1.9 -1.8 0.0025
+      name "zone_yellow"
+      size 0.3 0.4 0.001
+      appearance PBRAppearance {
+        baseColor 1 1 0
+        roughness 1
+        metalness 0
+      }
+    }
+    SolidBox {
+      translation -1.9 -0.6 0.0025
+      name "zone_red"
+      size 0.3 0.4 0.001
+      appearance PBRAppearance {
+        baseColor 1 0 0
+        roughness 1
+        metalness 0
+      }
+    }
+    SolidBox {
+      translation -1.9 0.6 0.0025
+      name "zone_green"
+      size 0.3 0.4 0.001
+      appearance PBRAppearance {
+        baseColor 0 1 0
+        roughness 1
+        metalness 0
+      }
+    }
+    SolidBox {
+      translation -1.9 1.8 0.0025
+      name "zone_blue"
+      size 0.3 0.4 0.001
+      appearance PBRAppearance {
+        baseColor 0 0 1
+        roughness 1
+        metalness 0
+      }
+    }
+  ]
+}
+Youbot {
+  translation 1.5 0 0.0988756
+  rotation -0.002118664664914267 -4.108505937792228e-05 0.9999977547835074 -3.141506638250993
+  name "youbot1"
+  controller "robot1"
+  bodySlot [
+    InertialUnit {
+      name "imu"
+    }
+    Camera {
+      translation 0.27 0 0.1
+      rotation 0 1 0 0.8
+      fieldOfView 1.2
+      width 128
+      height 128
+    }
+    GPS {
+    }
+  ]
+}
+Youbot {
+  translation 0.0003990235925706892 6.157728928852742e-06 0.21887581554777835
+  rotation -0.02563952411797839 0.9992846944572318 0.027797737795014172 0.0031894325799611606
+  name "youbot2"
+  controller "robot2"
+  bodySlot [
+    InertialUnit {
+      name "imu"
+    }
+    GPS {
+    }
+  ]
+}
