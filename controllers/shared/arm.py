@@ -91,11 +91,7 @@ def close_centered(force=20.0):
         if last and max(abs(a - b) for a, b in zip(p, last)) < 2e-5:
             break
         last = p
-
-    off = (p[0] - p[1]) / 2
-    if abs(off) > 0.001:
-        print(f"cube is {off*1000:.1f} mm off-centre between the fingers")
-
+        
     for f in fingers:
         f.setPosition(FINGER_CUBE - SQUEEZE)
 
